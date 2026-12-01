@@ -10,11 +10,11 @@ object Day1_p1 {
     }}
     val ghi : Map[Int, Int] = evaluatelol(abc)
     val jkl : Map[Int, Int] = ghi - ghi.maxBy(_._2)._1
-    val numbers : List[Int] = List.empty[Int]
-    numbers = numbers + ghi.maxBy(_._2)._1
-    numbers = numbers + jkl.maxBy(_._2)._1
-    numbers = numbers + (jkl - jkl.maxBy(_._2)._1).maxBy(_._2)._1
-    res = numbers.foldLeft(0)((m, n) => m * n)
+    var numbers : List[Int] = List.empty[Int]
+    numbers = ghi.maxBy(_._2)._1 :: numbers
+    numbers = jkl.maxBy(_._2)._1 :: numbers
+    numbers = (jkl - jkl.maxBy(_._2)._1).maxBy(_._2)._1 :: numbers
+    val res : Int = numbers.foldLeft(1)((m, n) => m * n)
     println(res)
   }
 }
