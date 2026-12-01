@@ -1,6 +1,6 @@
 object Day1_p1 {
   def main(args: Array[String]): Unit = {
-    val filename = "../inputs/day1_p1.txt"
+    val filename = "../inputs/day1.txt"
     val abc: List[Int] = scala.io.Source.fromFile(filename).getLines().map(_.trim.toInt).toList
     def evaluatelol(abc: List[Int], bcd: Map[Int, Int] = Map.empty): Map[Int, Int] = abc match {
         case Nil => bcd
