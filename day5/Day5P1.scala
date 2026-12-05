@@ -12,16 +12,21 @@ object Day5P1
     val divide = """\[/([0-9])\]""".r
       val multiply = """\[\*([0-9])\]""".r
       val numbers = """\[([0-9])\]""".r
+      val octal = """oct""".r
+      val backspace = """bksp""".r
+      val changedigit = """\[(\d)\->(\d)\]""".r
       for (button <- buttons)
       {
-      button match 
-      {
-          case numbers(value) => println(s"Lone number: $value")
-          case multiply(value) => println(s"Multiply by $value")
-          case divide(value) => println(s"Divide by $value")
-          case _ => println(s"something else: $button")
+        button match 
+        {
+            case numbers(value) => println(s"Lone number: $value")
+            case multiply(value) => println(s"Multiply by $value")
+            case divide(value) => println(s"Divide by $value")
+            case octal() => println(s"Octal: $button")
+            case backspace() => println(s"Backspace: $button")
+            case changedigit(oldvalue, newvalue) => println(s"Change from $oldvalue to $newvalue")
+            case _ => println(s"something else: $button")
+        }
       }
-    }
-
   }
 }
