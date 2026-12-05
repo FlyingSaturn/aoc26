@@ -8,25 +8,32 @@ object Day5P1
         val abc = line.split(" ")
         for (a<-abc) buttons = buttons:+a
     }
-    for (button <- buttons) println(button)
     val divide = """\[/(\d)\]""".r
       val multiply = """\[\*(\d)\]""".r
       val numbers = """\[(\d)\]""".r
       val octal = """\[oct\]""".r
       val backspace = """\[bksp\]""".r
       val changedigit = """\[(\d)\->(\d)\]""".r
+      var fdef = Map.empty[String, Int => Int]
       for (button <- buttons)
       {
-        button match 
-        {
-            case numbers(value) => println(s"Lone number: $value")
-            case multiply(value) => println(s"Multiply by $value")
-            case divide(value) => println(s"Divide by $value")
-            case octal() => println(s"Octal: $button")
-            case backspace() => println(s"Backspace: $button")
-            case changedigit(oldvalue, newvalue) => println(s"Change from $oldvalue to $newvalue")
-            case _ => println(s"something else: $button")
-        }
+        fdef += (button -> (button match {
+          case numbers(value) => {(a: Int, x: Int) => (a * 10 + x)}.apply(_:Int, value.toInt)
+            case multiply(value) => {(a: Int, x: Int) => (a * x)}.apply(_:Int, value.toInt)
+            case divide(value) => {(a: Int, x: Int) => (a / x)}.apply(_:Int, value.toInt)
+            case octal() => {(a: Int) => a.toOctalString.toInt}
+            case backspace() => {(a: Int) => a/10}
+            case changedigit(oldvalue, newvalue) => {(a: Int, x:Int, y:Int) => a.toString().replace(x.toString(), y.toString()).toInt}.apply(_:Int, oldvalue.toInt, newvalue.toInt)
+        }))
       }
+      var checks = Set.empty[Int]
+      for (i <- 0 until buttons.length) {
+      for (j <- 0 until buttons.length) {
+      for (k <- 0 until buttons.length) {
+      checks = checks + fdef(buttons(k))(fdef(buttons(j))(fdef(buttons(i))(0)))
+      checks = checks + fdef(buttons(i))(fdef(buttons(j))(0))
+      checks = checks + fdef(buttons(i))(0)
+      }}}
+      println(checks.foldLeft(0)(_ + _))
   }
 }
