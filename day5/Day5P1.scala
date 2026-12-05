@@ -9,11 +9,11 @@ object Day5P1
         for (a<-abc) buttons = buttons:+a
     }
     for (button <- buttons) println(button)
-    val divide = """\[/([0-9])\]""".r
-      val multiply = """\[\*([0-9])\]""".r
-      val numbers = """\[([0-9])\]""".r
-      val octal = """oct""".r
-      val backspace = """bksp""".r
+    val divide = """\[/(\d)\]""".r
+      val multiply = """\[\*(\d)\]""".r
+      val numbers = """\[(\d)\]""".r
+      val octal = """\[oct\]""".r
+      val backspace = """\[bksp\]""".r
       val changedigit = """\[(\d)\->(\d)\]""".r
       for (button <- buttons)
       {
